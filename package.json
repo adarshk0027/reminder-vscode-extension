@@ -1,0 +1,95 @@
+{
+  "name": "reminder-note-extension",
+  "displayName": ".",
+  "description": "its for helping to remind the code",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:reminder-note-extension.addNote",
+    "onCommand:reminder-note-extension.openNote",
+    "onCommand:reminder-note-extension.clearAllReminders",
+    "onCommand:reminder-note-extension.clearIndividualReminders"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "reminder-note-extension.addNote",
+        "title": "Add Reminder to Selection"
+      },
+      {
+        "command": "reminder-note-extension.openNote",
+        "title": "Open Reminder"
+      },
+      {
+        "command": "reminder-note-extension.clearIndividualReminders",
+        "title": "Delete Individual Reminder"
+      },
+      {
+        "command": "reminder-note-extension.clearAllReminders",
+        "title": "Delete All Reminders"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "codeReminder.addNote",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "reminder-note-extension.clearIndividualReminders",
+          "when": "view == reminderView",
+          "group": "inline"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeReminder",
+          "title": "Reminders"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "reminderView",
+          "name": "Reminders"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "yarn run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "yarn run compile-tests && yarn run compile && yarn run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "1.107.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0",
+    "webpack": "^5.104.1",
+    "webpack-cli": "^6.0.1"
+  }
+}
